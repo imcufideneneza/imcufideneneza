@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="./dashboardAdministrador.css">
+    <title>IMCUFIDENE · Dashboard Administrador</title>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-analytics-compat.js"></script>
+</head>
+<body>
+
+    <!-- Placeholder para el nav de administrador -->
+    <div id="nav-admin-placeholder"></div>
+
+    <!-- Contenido principal del dashboard -->
+    <main class="dashboard-container">
+        
+        <!-- Encabezado del dashboard -->
+        <div class="dashboard-header">
+            <div class="header-title">
+                <h1>
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard Administrativo
+                </h1>
+                <p class="fecha-actual" id="fechaActual"></p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-actualizar" onclick="cargarDatosDashboard()">
+                    <i class="fas fa-sync-alt"></i> Actualizar
+                </button>
+                <button class="btn-reporte" onclick="generarReporte()">
+                    <i class="fas fa-download"></i> Reporte
+                </button>
+            </div>
+        </div>
+
+        <!-- Tarjetas de resumen (KPI's) -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon usuarios">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Usuarios Registrados</span>
+                    <span class="kpi-value" id="totalUsuarios">1,234</span>
+                    <span class="kpi-trend positivo">
+                        <i class="fas fa-arrow-up"></i> +12% esta semana
+                    </span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon disciplinas">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Disciplinas Activas</span>
+                    <span class="kpi-value" id="totalDisciplinas">12</span>
+                    <span class="kpi-trend neutro">
+                        <i class="fas fa-minus"></i> 3 con horarios nuevos
+                    </span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon eventos">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Eventos del Mes</span>
+                    <span class="kpi-value" id="totalEventos">8</span>
+                    <span class="kpi-trend positivo">
+                        <i class="fas fa-arrow-up"></i> +3 vs mes anterior
+                    </span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon ingresos">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Ingresos del Mes</span>
+                    <span class="kpi-value" id="ingresosMes">$45,678</span>
+                    <span class="kpi-trend positivo">
+                        <i class="fas fa-arrow-up"></i> +8% vs mes anterior
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos y estadísticas -->
+        <div class="charts-grid">
+            <!-- Gráfico de inscripciones por disciplina -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-bar"></i> Inscripciones por Disciplina</h3>
+                    <select class="chart-filter" id="disciplinaFilter">
+                        <option value="semana">Esta semana</option>
+                        <option value="mes" selected>Este mes</option>
+                        <option value="año">Este año</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="graficoDisciplinas"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico de tendencia de usuarios -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line"></i> Crecimiento de Usuarios</h3>
+                    <select class="chart-filter" id="usuariosFilter">
+                        <option value="7">7 días</option>
+                        <option value="30" selected>30 días</option>
+                        <option value="90">90 días</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="graficoUsuarios"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de actividades recientes y alertas -->
+        <div class="actividades-grid">
+            <!-- Actividades recientes -->
+            <div class="actividades-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-history"></i> Actividades Recientes</h3>
+                    <a href="/admin/logs.html" class="ver-todas">Ver todas <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="actividades-lista" id="actividadesLista">
+                    <!-- Se llenará dinámicamente -->
+                    <div class="actividad-item">
+                        <div class="actividad-icono nuevo-usuario">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="actividad-info">
+                            <p><strong>Ana García</strong> se registró como nuevo usuario</p>
+                            <span class="actividad-tiempo">Hace 5 minutos</span>
+                        </div>
+                    </div>
+                    <div class="actividad-item">
+                        <div class="actividad-icono evento">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <div class="actividad-info">
+                            <p><strong>Torneo de Fútbol</strong> fue creado por admin@imcufidene.com</p>
+                            <span class="actividad-tiempo">Hace 2 horas</span>
+                        </div>
+                    </div>
+                    <div class="actividad-item">
+                        <div class="actividad-icono pago">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="actividad-info">
+                            <p><strong>Carlos López</strong> realizó un pago de $350</p>
+                            <span class="actividad-tiempo">Hace 3 horas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alertas y notificaciones -->
+            <div class="alertas-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-bell"></i> Alertas <span class="badge" id="alertaCount">3</span></h3>
+                    <button class="marcar-leidas" onclick="marcarLeidas()">
+                        <i class="fas fa-check-double"></i> Marcar leídas
+                    </button>
+                </div>
+                <div class="alertas-lista" id="alertasLista">
+                    <!-- Se llenará dinámicamente -->
+                    <div class="alerta-item alta">
+                        <div class="alerta-icono">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="alerta-info">
+                            <p><strong>Mantenimiento programado</strong> - Deportivo Metropolitano</p>
+                            <span class="alerta-tiempo">Hace 30 minutos</span>
+                        </div>
+                        <button class="alerta-accion" onclick="verAlerta(this)">Ver</button>
+                    </div>
+                    <div class="alerta-item media">
+                        <div class="alerta-icono">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="alerta-info">
+                            <p><strong>3 reservaciones pendientes</strong> por confirmar</p>
+                            <span class="alerta-tiempo">Hace 1 hora</span>
+                        </div>
+                        <button class="alerta-accion" onclick="verAlerta(this)">Ver</button>
+                    </div>
+                    <div class="alerta-item baja">
+                        <div class="alerta-icono">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="alerta-info">
+                            <p><strong>Actualización de sistema</strong> programada para mañana</p>
+                            <span class="alerta-tiempo">Hace 3 horas</span>
+                        </div>
+                        <button class="alerta-accion" onclick="verAlerta(this)">Ver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tablas de datos rápidos -->
+        <div class="tablas-grid">
+            <!-- Próximos eventos -->
+            <div class="tabla-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-calendar-alt"></i> Próximos Eventos</h3>
+                    <a href="/admin/eventos/lista.html" class="ver-todas">Gestionar <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="tabla-responsive">
+                    <table class="tabla-eventos">
+                        <thead>
+                            <tr>
+                                <th>Evento</th>
+                                <th>Fecha</th>
+                                <th>Lugar</th>
+                                <th>Inscritos</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaEventos">
+                            <tr>
+                                <td>Torneo de Fútbol</td>
+                                <td>15 Mar 2026</td>
+                                <td>Deportivo Neza</td>
+                                <td>45/64</td>
+                                <td>
+                                    <button class="btn-accion ver" onclick="verEvento(this)"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-accion editar" onclick="editarEvento(this)"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Clase Masiva de Zumba</td>
+                                <td>18 Mar 2026</td>
+                                <td>Alameda Central</td>
+                                <td>28/50</td>
+                                <td>
+                                    <button class="btn-accion ver" onclick="verEvento(this)"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-accion editar" onclick="editarEvento(this)"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Últimos usuarios registrados -->
+            <div class="tabla-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-user-plus"></i> Últimos Registros</h3>
+                    <a href="/admin/usuarios/lista.html" class="ver-todas">Ver todos <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="tabla-responsive">
+                    <table class="tabla-usuarios">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Email</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaUsuarios">
+                            <tr>
+                                <td>
+                                    <img src="/Img/default-avatar.png" alt="Avatar" class="avatar-mini">
+                                    Ana García
+                                </td>
+                                <td>ana@email.com</td>
+                                <td>Hoy</td>
+                                <td><span class="estado activo">Activo</span></td>
+                                <td>
+                                    <button class="btn-accion ver" onclick="verUsuario(this)"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img src="/Img/default-avatar.png" alt="Avatar" class="avatar-mini">
+                                    Carlos López
+                                </td>
+                                <td>carlos@email.com</td>
+                                <td>Ayer</td>
+                                <td><span class="estado activo">Activo</span></td>
+                                <td>
+                                    <button class="btn-accion ver" onclick="verUsuario(this)"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accesos rápidos -->
+        <div class="accesos-rapidos">
+            <h3><i class="fas fa-rocket"></i> Accesos Rápidos</h3>
+            <div class="accesos-grid">
+                <a href="/admin/usuarios/nuevo.html" class="acceso-item">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Nuevo Usuario</span>
+                </a>
+                <a href="/admin/disciplinas/nueva.html" class="acceso-item">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Nueva Disciplina</span>
+                </a>
+                <a href="/admin/eventos/nuevo.html" class="acceso-item">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Nuevo Evento</span>
+                </a>
+                <a href="/admin/deportivos/nuevo.html" class="acceso-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Nuevo Deportivo</span>
+                </a>
+                <a href="/admin/transparencia/documentos/nuevo.html" class="acceso-item">
+                    <i class="fas fa-file-upload"></i>
+                    <span>Subir Documento</span>
+                </a>
+                <a href="/admin/configuracion/backup.html" class="acceso-item">
+                    <i class="fas fa-database"></i>
+                    <span>Respaldar</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Placeholder para el footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Script del dashboard -->
+    <script src="/componentes/componente-navegador-administrador.js"></script>
+    <script src="/componentes/componente-footer-administrador.js"></script>
+    <script src="./dashboardAdministrador.js"></script>
+</body>
+</html>

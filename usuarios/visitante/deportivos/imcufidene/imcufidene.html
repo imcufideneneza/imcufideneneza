@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome 6 (para iconos, aunque los componentes también lo cargan) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos específicos de la página (solo para la sección central) -->
+    <link rel="stylesheet" href="./imcufidene.css">
+    <title>IMCUFIDENE · Deportivo Metropolitano</title>
+</head>
+<body>
+
+    <!-- Placeholder para el NAV (componente) -->
+    <div id="nav-placeholder"></div>
+
+    <!-- CONTENIDO PRINCIPAL: VISTA DEL DEPORTIVO -->
+    <section class="deportivo-section">
+        <!-- Lado izquierdo (imagen con overlay) -->
+        <div class="deportivo-left">
+            <div class="overlay"></div>
+            <div class="left-content">
+                <i class="fas fa-map-marked-alt"></i>
+                <h2>Deportivo Metropolitano</h2>
+                <p>IMCUFIDENE</p>
+            </div>
+        </div>
+
+        <!-- Lado derecho (información) -->
+        <div class="deportivo-right">
+            <div class="info-content">
+                <h3><i class="fas fa-info-circle"></i> Descripción</h3>
+                <p class="descripcion">
+                    El Deportivo Metropolitano es la unidad deportiva más grande de Nezahualcóyotl. 
+                    Cuenta con instalaciones de primer nivel para la práctica de diversas disciplinas, 
+                    áreas verdes, y espacios recreativos para toda la familia.
+                </p>
+
+                <h4><i class="fas fa-map-pin"></i> Ubicación</h4>
+                <p class="ubicacion">
+                    <i class="fas fa-location-dot"></i> 
+                    Alameda Central s/n, entre Calle Bellas Artes y Calle Palacio Nacional, 
+                    Metropolitana 2da Secc, 57740 Cdad. Nezahualcóyotl, Méx.
+                </p>
+
+                <h4><i class="fas fa-dumbbell"></i> Disciplinas impartidas</h4>
+                <div class="disciplinas-grid">
+                    <div class="disciplina-item"><i class="fas fa-futbol"></i> Fútbol</div>
+                    <div class="disciplina-item"><i class="fas fa-swimmer"></i> Natación</div>
+                    <div class="disciplina-item"><i class="fas fa-running"></i> Atletismo</div>
+                    <div class="disciplina-item"><i class="fas fa-fist-raised"></i> Box</div>
+                    <div class="disciplina-item"><i class="fas fa-basketball-ball"></i> Basquetbol</div>
+                    <div class="disciplina-item"><i class="fas fa-dumbbell"></i> Gimnasio</div>
+                    <div class="disciplina-item"><i class="fas fa-child"></i> Yoga</div>
+                    <div class="disciplina-item"><i class="fas fa-music"></i> Zumba</div>
+                </div>
+
+                <h4><i class="fas fa-clock"></i> Horarios y contacto</h4>
+                <ul class="horarios">
+                    <li><i class="fas fa-calendar-alt"></i> Lunes a viernes: 6:00 - 21:00</li>
+                    <li><i class="fas fa-calendar-alt"></i> Sábados: 8:00 - 20:00</li>
+                    <li><i class="fas fa-calendar-alt"></i> Domingos: 8:00 - 14:00</li>
+                    <li><i class="fas fa-phone"></i> Teléfono: 55 5793 0441</li>
+                    <li><i class="fas fa-envelope"></i> Email: metropolitano@imcufidene.gob.mx</li>
+                </ul>
+
+                <button class="btn-ver-mas"><i class="fas fa-arrow-right"></i> Ver instalaciones</button>
+            </div>
+        </div>
+    </section>
+
+ 
+    <!-- Placeholder para el FOOTER (componente) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts de los componentes (ajusta la ruta si es necesario) -->
+    <script src="/componentes/componente-footer-visitante.js"></script>
+    <script src="/componentes/componente-navegador-visitantes.js"></script>
+
+</body>
+</html>

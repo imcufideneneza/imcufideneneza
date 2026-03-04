@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./crearAdministradores.css">
+    <title>IMCUFIDENE · Nuevo Administrador</title>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-analytics-compat.js"></script>
+</head>
+<body>
+
+    <!-- Placeholder para el nav de administrador -->
+    <div id="nav-admin-placeholder"></div>
+
+    <!-- Barra decorativa -->
+    <div class="page-header">
+        <div class="header-bar">
+            <span class="bar bar-vino"></span>
+            <span class="bar bar-dorado"></span>
+            <span class="bar bar-beige"></span>
+        </div>
+        <h1 class="page-title">
+            <i class="fas fa-user-shield"></i>
+            Registrar Nuevo Administrador
+        </h1>
+        <p class="page-subtitle">Complete todos los datos para crear un administrador en el sistema</p>
+    </div>
+
+    <!-- Contenedor del formulario -->
+    <main class="form-container">
+        <div class="form-card">
+            <!-- Mensajes de alerta -->
+            <div id="mensajeAlerta" class="alerta" style="display: none;"></div>
+
+            <!-- Formulario en dos columnas -->
+            <form id="adminForm" onsubmit="event.preventDefault(); guardarAdministrador();">
+                <div class="form-grid">
+                    <!-- COLUMNA IZQUIERDA - DATOS PERSONALES -->
+                    <div class="form-left">
+                        <h3 class="seccion-titulo">
+                            <i class="fas fa-user"></i>
+                            Datos Personales
+                        </h3>
+
+                        <!-- Nombre -->
+                        <div class="form-group">
+                            <label for="nombre">
+                                <i class="fas fa-user"></i>
+                                Nombre(s) <span class="required">*</span>
+                            </label>
+                            <input type="text" id="nombre" name="nombre" 
+                                   placeholder="Ej: Juan Carlos" 
+                                   required>
+                        </div>
+
+                        <!-- Apellidos -->
+                        <div class="form-group">
+                            <label for="apellidos">
+                                <i class="fas fa-user"></i>
+                                Apellidos <span class="required">*</span>
+                            </label>
+                            <input type="text" id="apellidos" name="apellidos" 
+                                   placeholder="Ej: Pérez García" 
+                                   required>
+                        </div>
+
+                        <!-- CURP -->
+                        <div class="form-group">
+                            <label for="curp">
+                                <i class="fas fa-id-card"></i>
+                                CURP <span class="required">*</span>
+                            </label>
+                            <input type="text" id="curp" name="curp" 
+                                   placeholder="Ej: PEGJ850101HDFRRN09" 
+                                   maxlength="18"
+                                   pattern="[A-Z]{4}[0-9]{6}[H,M][A-Z]{5}[0-9]{2}"
+                                   title="Formato de CURP válido: 4 letras mayúsculas + 6 números + H/M + 5 letras mayúsculas + 2 números"
+                                   required>
+                            <small class="form-help">18 caracteres, todo en mayúsculas</small>
+                        </div>
+
+                        <!-- RFC -->
+                        <div class="form-group">
+                            <label for="rfc">
+                                <i class="fas fa-file-invoice"></i>
+                                RFC <span class="required">*</span>
+                            </label>
+                            <input type="text" id="rfc" name="rfc" 
+                                   placeholder="Ej: PEGJ850101XX9" 
+                                   maxlength="13"
+                                   title="Formato de RFC válido: 4 letras + 6 números + 3 caracteres"
+                                   required>
+                            <small class="form-help">13 caracteres (persona física)</small>
+                        </div>
+
+                        <!-- Teléfono -->
+                        <div class="form-group">
+                            <label for="telefono">
+                                <i class="fas fa-phone"></i>
+                                Teléfono <span class="required">*</span>
+                            </label>
+                            <input type="tel" id="telefono" name="telefono" 
+                                   placeholder="Ej: 55 1234 5678"
+                                   pattern="[0-9]{10}"
+                                   title="10 dígitos sin espacios"
+                                   required>
+                            <small class="form-help">10 dígitos, sin espacios</small>
+                        </div>
+
+                        <!-- Estado Civil -->
+                        <div class="form-group">
+                            <label for="estadoCivil">
+                                <i class="fas fa-heart"></i>
+                                Estado Civil <span class="required">*</span>
+                            </label>
+                            <select id="estadoCivil" name="estadoCivil" required>
+                                <option value="" disabled selected>-- Seleccione --</option>
+                                <option value="soltero">Soltero/a</option>
+                                <option value="casado">Casado/a</option>
+                                <option value="divorciado">Divorciado/a</option>
+                                <option value="viudo">Viudo/a</option>
+                                <option value="union_libre">Unión Libre</option>
+                                <option value="separado">Separado/a</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA - DATOS DE ACCESO Y ADICIONALES -->
+                    <div class="form-right">
+                        <h3 class="seccion-titulo">
+                            <i class="fas fa-lock"></i>
+                            Datos de Acceso
+                        </h3>
+
+                        <!-- Correo electrónico -->
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                Correo electrónico <span class="required">*</span>
+                            </label>
+                            <input type="email" id="email" name="email" 
+                                   placeholder="ejemplo@imcufidene.gob.mx"
+                                   required>
+                        </div>
+
+                        <!-- Contraseña -->
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Contraseña <span class="required">*</span>
+                            </label>
+                            <div class="password-container">
+                                <input type="password" id="password" name="password" 
+                                       placeholder="Mínimo 8 caracteres" 
+                                       minlength="8"
+                                       required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar"></div>
+                                <span class="strength-text"></span>
+                            </div>
+                        </div>
+
+                        <!-- Confirmar contraseña -->
+                        <div class="form-group">
+                            <label for="confirmPassword">
+                                <i class="fas fa-lock"></i>
+                                Confirmar contraseña <span class="required">*</span>
+                            </label>
+                            <div class="password-container">
+                                <input type="password" id="confirmPassword" name="confirmPassword" 
+                                       placeholder="Repite la contraseña" 
+                                       required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-match" id="passwordMatch">
+                                <i class="fas fa-times-circle"></i>
+                                <span>Las contraseñas no coinciden</span>
+                            </div>
+                        </div>
+
+                        <h3 class="seccion-titulo" style="margin-top: 25px;">
+                            <i class="fas fa-camera"></i>
+                            Foto del Administrador
+                        </h3>
+
+                        <!-- Imagen de la persona -->
+                        <div class="form-group">
+                            <label for="imagen">
+                                <i class="fas fa-image"></i>
+                                Fotografía
+                            </label>
+                            <div class="image-upload-container" id="imageUploadContainer">
+                                <input type="file" id="imagen" accept="image/*" style="display: none;">
+                                <div class="image-preview" id="imagePreview" onclick="document.getElementById('imagen').click()">
+                                    <i class="fas fa-user-circle"></i>
+                                    <p>Haz clic para subir una foto</p>
+                                    <small>Recomendado: 500x500px (máx 2MB)</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rol de administrador -->
+                        <div class="form-group">
+                            <label for="rol">
+                                <i class="fas fa-user-tag"></i>
+                                Rol <span class="required">*</span>
+                            </label>
+                            <select id="rol" name="rol" required>
+                                <option value="" disabled selected>-- Seleccione rol --</option>
+                                <option value="admin">Administrador</option>
+                                <option value="superadmin">Super Administrador</option>
+                                <option value="editor">Editor</option>
+                                <option value="visor">Visor</option>
+                            </select>
+                            <small class="form-help">Define los permisos del administrador</small>
+                        </div>
+
+                        <!-- Activo -->
+                        <div class="form-group switch-group">
+                            <label class="switch-label">
+                                <input type="checkbox" id="activo" checked>
+                                <span class="switch-slider"></span>
+                                <span class="switch-text">Administrador activo (puede acceder al sistema)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NOTAS ADICIONALES (ocupa ambas columnas) -->
+                <div class="form-group full-width">
+                    <label for="notas">
+                        <i class="fas fa-sticky-note"></i>
+                        Notas adicionales (opcional)
+                    </label>
+                    <textarea id="notas" name="notas" rows="3" 
+                              placeholder="Observaciones, área de trabajo, horario especial, etc."></textarea>
+                </div>
+
+                <!-- Botones -->
+                <div class="form-buttons">
+                    <button type="submit" class="btn-guardar" id="btnGuardar">
+                        <i class="fas fa-save"></i>
+                        Registrar Administrador
+                    </button>
+                    <button type="button" class="btn-cancelar" onclick="window.location.href='/admin/administradores/lista.html'">
+                        <i class="fas fa-times"></i>
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Placeholder para el footer de administrador -->
+    <div id="footer-admin-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/componentes/componente-navegador-administrador.js"></script>
+    <script src="/componentes/componente-footer-administrador.js"></script>
+    <script src="./crear-administrador.js"></script>
+</body>
+</html>

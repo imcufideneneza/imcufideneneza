@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./conocenos.css">
+    <title>IMCUFIDENE · Conócenos</title>
+</head>
+<body>
+
+    <!-- Overlay y menú móvil -->
+    <div class="nav-overlay" id="navOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-toggle-close">
+            <button class="close-btn" id="menuClose">×</button>
+        </div>
+        <ul class="menu" id="mobileMenuList">
+            <!-- El contenido se insertará vía JS desde el nav -->
+        </ul>
+    </div>
+
+    <!-- BARRA DE TÍTULO -->
+    <div class="page-header">
+        <div class="header-bar">
+            <span class="bar bar-vino"></span>
+            <span class="bar bar-dorado"></span>
+            <span class="bar bar-beige"></span>
+        </div>
+        <h1 class="page-title">Conócenos</h1>
+    </div>
+
+    <!-- SECCIÓN VISIÓN -->
+    <section class="vision">
+        <!-- Overlay eliminado (ya no hay imagen de fondo) -->
+        <div class="vision-content">
+            <div class="col izquierda">
+                <i class="fas fa-eye"></i>
+                <h2>Visión</h2>
+            </div>
+            <div class="col derecha">
+                <p>Ser el instituto deportivo líder en el municipio, reconocido por fomentar la inclusión, el desarrollo integral y la excelencia deportiva, formando atletas que pongan en alto el nombre de Nezahualcóyotl a nivel estatal y nacional.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN MISIÓN - ORDEN INVERTIDO EN ESCRITORIO -->
+    <section class="mision">
+        <!-- Overlay eliminado -->
+        <div class="mision-content">
+            <!-- En escritorio: .izquierda es la descripción, .derecha es el título -->
+            <div class="col izquierda">
+                <p>Promover la activación física y el deporte en todas las comunidades, ofreciendo instalaciones de calidad, programas accesibles y entrenadores capacitados, para mejorar la salud y la convivencia social de los nezahualcoyotlenses.</p>
+            </div>
+            <div class="col derecha">
+                <i class="fas fa-bullseye"></i>
+                <h2>Misión</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN FILOSOFÍA -->
+    <section class="filosofia">
+        <!-- Overlay eliminado -->
+        <div class="filosofia-content">
+            <div class="col izquierda">
+                <i class="fas fa-heart"></i>
+                <h2>Filosofía</h2>
+            </div>
+            <div class="col derecha">
+                <p>Creemos en el deporte como herramienta de transformación social. Nuestra filosofía se basa en la disciplina, el respeto, la inclusión y la perseverancia, valores que inculcamos en cada actividad y programa que ofrecemos a la comunidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORGANIGRAMA -->
+    <section class="organigrama">
+        <h3><i class="fas fa-sitemap"></i> Nuestro equipo directivo</h3>
+        <div class="grid-organigrama">
+            <div class="persona">
+                <img src="/Img/WhatsApp Image 2026-03-04 at 12.03.27 PM.jpeg" alt="">
+                <h4>Lic. Guadalupe Gabriela Herrera Ayala</h4>
+                <p>Director General</p>
+            </div>
+            <div class="persona">
+                <img src="/Img/julio.jpeg" alt="">
+                <h4>Lic. Julio César Ramírez Ureña</h4>
+                <p>Subdirector de Deportes</p>
+            </div>
+            <div class="persona">
+                <img src="/Img/ivan.jpeg" alt="">
+                <h4>lic. Iván Trinidad Gallardo Escalante</h4>
+                <p>Coordinador de Infraestructura</p>
+            </div>
+            <div class="persona">
+                <img src="/Img/velazquez.jpeg" alt="">
+                <h4>Lic. Uriel Juan López Velázquez</h4>
+                <p>Jefa de Programas Sociales</p>
+            </div>
+            <div class="persona">
+                <i class="fas fa-user"></i>
+                <h4>Lic. Ana Ramírez</h4>
+                <p>Jefa de Programas Sociales</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="/componentes/componente-navegador-visitantes.js"></script>
+    <script src="/componentes/componente-footer-visitante.js"></script>
+    <!-- SCRIPT PARA EL MENÚ MÓVIL -->
+    <script>
+        (function() {
+            const desktopMenu = document.getElementById('desktopMenu');
+            const mobileMenuList = document.getElementById('mobileMenuList');
+            if (desktopMenu && mobileMenuList) {
+                mobileMenuList.innerHTML = desktopMenu.cloneNode(true).innerHTML;
+            }
+
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('navOverlay');
+            const toggleBtn = document.getElementById('menuToggle');
+            const closeBtn = document.getElementById('menuClose');
+
+            if (!mobileMenu || !overlay || !toggleBtn || !closeBtn) return;
+
+            function openMobileMenu() {
+                mobileMenu.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            toggleBtn.addEventListener('click', openMobileMenu);
+            closeBtn.addEventListener('click', closeMobileMenu);
+            overlay.addEventListener('click', closeMobileMenu);
+
+            const dropdowns = mobileMenuList.querySelectorAll('.dropdown');
+            dropdowns.forEach(dropdown => {
+                const link = dropdown.querySelector('a');
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    dropdowns.forEach(d => {
+                        if (d !== dropdown) d.classList.remove('active');
+                    });
+                    dropdown.classList.toggle('active');
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

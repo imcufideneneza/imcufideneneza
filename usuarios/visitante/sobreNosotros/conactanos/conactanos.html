@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./conactanos.css">
+    <title>IMCUFIDENE · Contáctanos</title>
+</head>
+<body>
+
+    <!-- Placeholder para el NAV -->
+    <div id="nav-placeholder"></div>
+
+    <!-- BARRA DE TÍTULO -->
+    <div class="page-header">
+        <div class="header-bar">
+            <span class="bar bar-vino"></span>
+            <span class="bar bar-dorado"></span>
+            <span class="bar bar-beige"></span>
+        </div>
+        <h1 class="page-title">Contáctanos</h1>
+    </div>
+
+    <!-- FORMULARIO ANÓNIMO -->
+    <div class="contacto-container">
+        <div class="form-contacto">
+            <h2><i class="fas fa-paper-plane"></i> Buzón ciudadano</h2>
+            
+            <!-- Mensaje de éxito -->
+            <div class="mensaje-exito" id="mensajeExito">
+                <i class="fas fa-check-circle"></i> Mensaje enviado con éxito.
+            </div>
+
+            <!-- AVISO DE PRIVACIDAD DESTACADO -->
+            <div class="aviso-privacidad">
+                <i class="fas fa-info-circle"></i>
+                <strong>Información pública:</strong> Los datos que proporciones podrán ser públicos en términos de la legislación de transparencia. Al enviar este formulario aceptas el <a href="/aviso-privacidad">Aviso de Privacidad</a>.
+            </div>
+            
+            <form id="contactoForm" action="#" method="post">
+                <!-- Alias (único dato personal) -->
+                <div class="form-grupo">
+                    <label for="alias"><i class="fas fa-user"></i> Alias (opcional)</label>
+                    <input type="text" id="alias" name="alias" placeholder="Ej: CiudadanoX, Deportista123">
+                </div>
+                
+                <!-- Asunto (requerido) -->
+                <div class="form-grupo">
+                    <label for="asunto"><i class="fas fa-tag"></i> Asunto *</label>
+                    <select id="asunto" name="asunto" required>
+                        <option value="" disabled selected>Selecciona un asunto</option>
+                        <option value="queja">Queja</option>
+                        <option value="sugerencia">Sugerencia</option>
+                        <option value="peticion">Petición ciudadana</option>
+                        <option value="felicitacion">Felicitación</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                
+                <!-- Mensaje (requerido) -->
+                <div class="form-grupo">
+                    <label for="mensaje"><i class="fas fa-comment"></i> Mensaje *</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje, queja o sugerencia..." required></textarea>
+                </div>
+                
+                <!-- Checkbox de aceptación (requerido) -->
+                <div class="checkbox-grupo">
+                    <input type="checkbox" id="acepto" name="acepto" required>
+                    <label for="acepto">Acepto que mi información <strong>podrá ser pública</strong> y he leído el <a href="./avisoDePrivacidad.html" target="_blank">Aviso de Privacidad</a> *</label>
+                </div>
+                
+                <button type="submit" class="btn-enviar">
+                    <i class="fas fa-paper-plane"></i> Enviar mensaje
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Placeholder para el FOOTER -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts de componentes -->
+    <script src="/componentes/componente-navegador-visitantes.js"></script>
+    <script src="/componentes/componente-footer-visitante.js"></script>
+    
+    <!-- Script para validación simple -->
+    <script>
+        (function() {
+            const form = document.getElementById('contactoForm');
+            const mensajeExito = document.getElementById('mensajeExito');
+            
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    let valido = true;
+                    const requeridos = form.querySelectorAll('[required]');
+                    
+                    requeridos.forEach(campo => {
+                        const grupo = campo.closest('.form-grupo') || campo.closest('.checkbox-grupo');
+                        if (!campo.value || (campo.type === 'checkbox' && !campo.checked)) {
+                            valido = false;
+                            grupo.classList.add('error');
+                            
+                            if (!grupo.querySelector('.mensaje-error')) {
+                                const error = document.createElement('span');
+                                error.className = 'mensaje-error';
+                                error.textContent = campo.type === 'checkbox' ? 'Debes aceptar el aviso' : 'Este campo es obligatorio';
+                                grupo.appendChild(error);
+                            }
+                        } else {
+                            grupo.classList.remove('error');
+                            const error = grupo.querySelector('.mensaje-error');
+                            if (error) error.remove();
+                        }
+                    });
+                    
+                    if (valido) {
+                        mensajeExito.classList.add('mostrar');
+                        setTimeout(() => {
+                            form.reset();
+                            mensajeExito.classList.remove('mostrar');
+                        }, 3000);
+                        console.log('Formulario anónimo enviado');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts para mejor tipografía -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./transparencia.css">
+    <title>IMCUFIDENE · Transparencia</title>
+</head>
+<body>
+
+    <!-- Placeholder para el NAV de visitantes -->
+    <div id="nav-placeholder"></div>
+
+    <!-- ===== ENCABEZADO CON TÍTULO ===== -->
+    <div class="page-header">
+        <div class="header-bar">
+            <span class="bar bar-vino"></span>
+            <span class="bar bar-dorado"></span>
+            <span class="bar bar-beige"></span>
+        </div>
+        <h1 class="page-title">
+            <i class="fas fa-file-contract"></i>
+            Transparencia
+        </h1>
+        <p class="page-subtitle">Acceso a la información pública del IMCUFIDENE</p>
+    </div>
+
+    <!-- ===== CONTENEDOR PRINCIPAL ===== -->
+    <main class="transparencia-container">
+
+        <!-- ===== SECCIÓN DE INFORMACIÓN DEL DRIVE ===== -->
+        <div class="drive-info-section">
+            <div class="drive-card">
+                <div class="drive-icon">
+                    <i class="fab fa-google-drive"></i>
+                </div>
+                <div class="drive-content">
+                    <h2>Repositorio de Documentos</h2>
+                    <p>Todos los documentos de transparencia se encuentran disponibles en nuestro Google Drive institucional. Puedes acceder directamente o consultar las categorías a continuación.</p>
+                    <a href="https://drive.google.com/drive/folders/1XxXxXxXxXxXxXxXxXxXxXxXxXx" target="_blank" class="drive-btn">
+                        <i class="fab fa-google-drive"></i>
+                        Ir al Drive
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TÍTULO DE SECCIÓN ===== -->
+        <div class="section-title">
+            <h2><i class="fas fa-folder-open"></i> Documentos por categoría</h2>
+            <p>Selecciona una categoría para ver los documentos disponibles</p>
+        </div>
+
+        <!-- ===== CATEGORÍAS DE DOCUMENTOS ===== -->
+        <div class="categorias-grid">
+            <!-- Categoría 1: PNT -->
+            <div class="categoria-card" onclick="toggleCategoria(this)">
+                <div class="categoria-header">
+                    <div class="categoria-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="categoria-titulo">
+                        <h3>PNT</h3>
+                        <span class="document-count">12 documentos</span>
+                    </div>
+                    <i class="fas fa-chevron-down categoria-arrow"></i>
+                </div>
+                <div class="categoria-documentos">
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'PNT-2026-01.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PNT - Primer trimestre 2026</span>
+                        <span class="documento-fecha">15/01/2026</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'PNT-2025-04.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PNT - Cuarto trimestre 2025</span>
+                        <span class="documento-fecha">10/12/2025</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'PNT-2025-03.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PNT - Tercer trimestre 2025</span>
+                        <span class="documento-fecha">05/09/2025</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'PNT-2025-02.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PNT - Segundo trimestre 2025</span>
+                        <span class="documento-fecha">02/06/2025</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'PNT-2025-01.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PNT - Primer trimestre 2025</span>
+                        <span class="documento-fecha">15/03/2025</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Categoría 2: IPOMEX -->
+            <div class="categoria-card" onclick="toggleCategoria(this)">
+                <div class="categoria-header">
+                    <div class="categoria-icon">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <div class="categoria-titulo">
+                        <h3>IPOMEX</h3>
+                        <span class="document-count">8 documentos</span>
+                    </div>
+                    <i class="fas fa-chevron-down categoria-arrow"></i>
+                </div>
+                <div class="categoria-documentos">
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'IPOMEX-2026-01.xlsx')">
+                        <i class="fas fa-file-excel"></i>
+                        <span>IPOMEX - Enero 2026</span>
+                        <span class="documento-fecha">05/02/2026</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'IPOMEX-2025-12.xlsx')">
+                        <i class="fas fa-file-excel"></i>
+                        <span>IPOMEX - Diciembre 2025</span>
+                        <span class="documento-fecha">08/01/2026</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'IPOMEX-2025-11.xlsx')">
+                        <i class="fas fa-file-excel"></i>
+                        <span>IPOMEX - Noviembre 2025</span>
+                        <span class="documento-fecha">03/12/2025</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'IPOMEX-2025-10.xlsx')">
+                        <i class="fas fa-file-excel"></i>
+                        <span>IPOMEX - Octubre 2025</span>
+                        <span class="documento-fecha">05/11/2025</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Categoría 3: SAIMEX -->
+            <div class="categoria-card" onclick="toggleCategoria(this)">
+                <div class="categoria-header">
+                    <div class="categoria-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <div class="categoria-titulo">
+                        <h3>SAIMEX</h3>
+                        <span class="document-count">6 documentos</span>
+                    </div>
+                    <i class="fas fa-chevron-down categoria-arrow"></i>
+                </div>
+                <div class="categoria-documentos">
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'SAIMEX-2026-01.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>SAIMEX - Informe Enero 2026</span>
+                        <span class="documento-fecha">20/01/2026</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'SAIMEX-2025-12.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>SAIMEX - Informe Diciembre 2025</span>
+                        <span class="documento-fecha">18/12/2025</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'SAIMEX-2025-11.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>SAIMEX - Informe Noviembre 2025</span>
+                        <span class="documento-fecha">15/11/2025</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Categoría 4: SARCOEM -->
+            <div class="categoria-card" onclick="toggleCategoria(this)">
+                <div class="categoria-header">
+                    <div class="categoria-icon">
+                        <i class="fas fa-archive"></i>
+                    </div>
+                    <div class="categoria-titulo">
+                        <h3>SARCOEM</h3>
+                        <span class="document-count">15 documentos</span>
+                    </div>
+                    <i class="fas fa-chevron-down categoria-arrow"></i>
+                </div>
+                <div class="categoria-documentos">
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'SARCOEM-2026-01.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>SARCOEM - Reporte Enero 2026</span>
+                        <span class="documento-fecha">25/01/2026</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'SARCOEM-2025-12.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>SARCOEM - Reporte Diciembre 2025</span>
+                        <span class="documento-fecha">22/12/2025</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'SARCOEM-2025-11.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>SARCOEM - Reporte Noviembre 2025</span>
+                        <span class="documento-fecha">20/11/2025</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'SARCOEM-2025-10.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>SARCOEM - Reporte Octubre 2025</span>
+                        <span class="documento-fecha">18/10/2025</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'SARCOEM-2025-09.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>SARCOEM - Reporte Septiembre 2025</span>
+                        <span class="documento-fecha">15/09/2025</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Categoría 5: Artículo IV -->
+            <div class="categoria-card" onclick="toggleCategoria(this)">
+                <div class="categoria-header">
+                    <div class="categoria-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="categoria-titulo">
+                        <h3>Artículo IV</h3>
+                        <span class="document-count">4 documentos</span>
+                    </div>
+                    <i class="fas fa-chevron-down categoria-arrow"></i>
+                </div>
+                <div class="categoria-documentos">
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'ARTIV-2026-01.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Informe Artículo IV - Enero 2026</span>
+                        <span class="documento-fecha">30/01/2026</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'ARTIV-2025-04.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Informe Artículo IV - Trimestre 4</span>
+                        <span class="documento-fecha">28/12/2025</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Categoría 6: Artículo V -->
+            <div class="categoria-card" onclick="toggleCategoria(this)">
+                <div class="categoria-header">
+                    <div class="categoria-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="categoria-titulo">
+                        <h3>Artículo V</h3>
+                        <span class="document-count">4 documentos</span>
+                    </div>
+                    <i class="fas fa-chevron-down categoria-arrow"></i>
+                </div>
+                <div class="categoria-documentos">
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'ARTV-2026-01.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Informe Artículo V - Enero 2026</span>
+                        <span class="documento-fecha">30/01/2026</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'ARTV-2025-04.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Informe Artículo V - Trimestre 4</span>
+                        <span class="documento-fecha">28/12/2025</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Categoría 7: Denuncias -->
+            <div class="categoria-card" onclick="toggleCategoria(this)">
+                <div class="categoria-header">
+                    <div class="categoria-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="categoria-titulo">
+                        <h3>Haz tu denuncia</h3>
+                        <span class="document-count">Formatos</span>
+                    </div>
+                    <i class="fas fa-chevron-down categoria-arrow"></i>
+                </div>
+                <div class="categoria-documentos">
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'Formato-Denuncia.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Formato de denuncia ciudadana</span>
+                        <span class="documento-fecha">PDF</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'Guia-Denuncia.pdf')">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Guía para presentar denuncia</span>
+                        <span class="documento-fecha">PDF</span>
+                    </a>
+                    <a href="#" class="documento-item" onclick="abrirDocumento(event, 'Protocolo-Denuncia.docx')">
+                        <i class="fas fa-file-word"></i>
+                        <span>Protocolo de atención</span>
+                        <span class="documento-fecha">DOCX</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== DOCUMENTOS RECIENTES ===== -->
+        <div class="recientes-section">
+            <h2><i class="fas fa-history"></i> Documentos recientes</h2>
+            <div class="recientes-grid">
+                <div class="reciente-card">
+                    <div class="reciente-icono">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="reciente-info">
+                        <h4>PNT - Primer trimestre 2026</h4>
+                        <p>Agregado hace 2 días</p>
+                    </div>
+                    <a href="#" class="reciente-link" onclick="abrirDocumento(event, 'PNT-2026-01.pdf')">
+                        <i class="fas fa-download"></i>
+                    </a>
+                </div>
+
+                <div class="reciente-card">
+                    <div class="reciente-icono">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <div class="reciente-info">
+                        <h4>IPOMEX - Enero 2026</h4>
+                        <p>Agregado hace 3 días</p>
+                    </div>
+                    <a href="#" class="reciente-link" onclick="abrirDocumento(event, 'IPOMEX-2026-01.xlsx')">
+                        <i class="fas fa-download"></i>
+                    </a>
+                </div>
+
+                <div class="reciente-card">
+                    <div class="reciente-icono">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="reciente-info">
+                        <h4>SAIMEX - Informe Enero 2026</h4>
+                        <p>Agregado hace 5 días</p>
+                    </div>
+                    <a href="#" class="reciente-link" onclick="abrirDocumento(event, 'SAIMEX-2026-01.pdf')">
+                        <i class="fas fa-download"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ENLACE DIRECTO AL DRIVE ===== -->
+        <div class="drive-banner">
+            <div class="drive-banner-content">
+                <i class="fab fa-google-drive"></i>
+                <div>
+                    <h3>¿No encuentras lo que buscas?</h3>
+                    <p>Accede directamente a nuestro repositorio completo en Google Drive</p>
+                </div>
+                <a href="https://drive.google.com/drive/folders/1XxXxXxXxXxXxXxXxXxXxXxXxXx" target="_blank" class="drive-banner-btn">
+                    <i class="fab fa-google-drive"></i>
+                    Abrir Drive
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Placeholder para el FOOTER de visitantes -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/componentes/componente-navegador-visitantes.js"></script>
+    <script src="/componentes/componente-footer-visitante.js"></script>
+    
+    <script>
+        // Función para abrir/cerrar categorías (acordeón)
+        function toggleCategoria(elemento) {
+            elemento.classList.toggle('active');
+            
+            // Cerrar otras categorías (opcional - descomentar si quieres que solo una esté abierta)
+            // if (elemento.classList.contains('active')) {
+            //     document.querySelectorAll('.categoria-card').forEach(card => {
+            //         if (card !== elemento) {
+            //             card.classList.remove('active');
+            //         }
+            //     });
+            // }
+        }
+
+        // Función para simular apertura de documento
+        function abrirDocumento(event, nombreArchivo) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            // Aquí iría la lógica real para abrir el documento desde Drive
+            // Por ahora simulamos una alerta
+            alert(`Abriendo documento: ${nombreArchivo}\n\nEn un entorno real, este documento se abriría desde Google Drive.`);
+            
+            // Ejemplo de URL real de Drive:
+            // window.open(`https://drive.google.com/file/d/ID_DEL_ARCHIVO/view`, '_blank');
+        }
+
+        // Inicializar primera categoría abierta (opcional)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Abrir la primera categoría por defecto
+            const primeraCategoria = document.querySelector('.categoria-card');
+            if (primeraCategoria) {
+                primeraCategoria.classList.add('active');
+            }
+        });
+    </script>
+
+</body>
+</html>

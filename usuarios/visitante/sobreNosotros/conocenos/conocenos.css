@@ -1,0 +1,314 @@
+/* ========== RESET Y ESTILOS GLOBALES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f9f9f9;
+}
+
+/* ========== BARRA DE TÍTULO ========== */
+.page-header {
+    margin: 40px 0 50px 0;
+    text-align: center;
+}
+
+.header-bar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.bar {
+    height: 10px;
+    width: 80px;
+    margin: 0 6px;
+    border-radius: 20px;
+}
+
+.bar-vino {
+    background-color: #601633;
+}
+
+.bar-dorado {
+    background-color: #a57f2c;
+}
+
+.bar-beige {
+    background-color: #DDC9A3;
+}
+
+.page-title {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 3.5rem;
+    color: #601633;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+}
+
+/* ========== SECCIONES (Visión, Misión, Filosofía) - SIN IMAGEN DE FONDO ========== */
+.vision, .mision, .filosofia {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+    background: #f0f0f0; /* Color sólido en lugar de imagen */
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    margin: 30px 0;
+}
+
+/* Eliminamos completamente el overlay ya que no hay imagen de fondo */
+.vision .overlay, .mision .overlay, .filosofia .overlay {
+    display: none;
+}
+
+.vision-content, .mision-content, .filosofia-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    width: 100%;
+}
+
+/* Misión mantiene su orden invertido en escritorio */
+.mision-content {
+    grid-template-columns: 60% 40%; /* invertido en desktop */
+}
+
+.col.izquierda, .col.derecha {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+/* Estilos para las columnas de título (izquierda en Visión/Filosofía, derecha en Misión) */
+.vision .izquierda, .filosofia .izquierda, .mision .derecha {
+    background: #13322e; /* Color sólido en lugar de rgba */
+    color: white;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Estilos para las columnas de descripción (derecha en Visión/Filosofía, izquierda en Misión) */
+.vision .derecha, .filosofia .derecha, .mision .izquierda {
+    background: #dcc79b; /* Color sólido en lugar de rgba */
+    color: #333;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-align: left;
+    align-items: flex-start;
+}
+
+.col i {
+    font-size: 2.5rem;
+    color: #a57f2c;
+    margin-bottom: 10px;
+}
+
+.col h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    font-style: italic;
+    margin: 0;
+}
+
+.col p {
+    margin: 0;
+    max-width: 500px;
+}
+
+/* Organigrama */
+.organigrama {
+    width: 100%;
+    padding: 40px 20px;
+    background: #fff;
+    text-align: center;
+}
+.organigrama h3 {
+    font-size: 2rem;
+    color: #611232;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #a57f2c;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+.grid-organigrama {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.persona {
+    background: #f4f0e6;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.persona:hover {
+    transform: translateY(-5px);
+}
+.persona img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 50%;
+    border: 3px solid #a57f2c;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: block;
+}
+.persona i {
+    font-size: 4rem;
+    color: #a57f2c;
+    margin-bottom: 15px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 50%;
+    border: 3px solid #a57f2c;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.persona h4 {
+    font-size: 1.2rem;
+    color: #611232;
+    margin: 5px 0;
+    text-align: center;
+}
+.persona p {
+    color: #555;
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Responsive para la barra de título */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2.8rem;
+    }
+    .bar {
+        width: 60px;
+        height: 8px;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-header {
+        margin: 30px 0 40px 0;
+    }
+    .page-title {
+        font-size: 2rem;
+    }
+    .bar {
+        width: 40px;
+        height: 6px;
+        margin: 0 3px;
+    }
+}
+
+@media (max-width: 399px) {
+    .page-title {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+    .bar {
+        width: 35px;
+        height: 5px;
+    }
+}
+
+/* ===== RESPONSIVE PARA SECCIONES (TODAS IGUALES EN MÓVIL) ===== */
+@media (max-width: 768px) {
+    /* En móvil, todas las secciones se apilan verticalmente */
+    .vision-content, .mision-content, .filosofia-content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 15px;
+    }
+    
+    /* En móvil, el título siempre arriba y la descripción abajo */
+    .vision-content .izquierda,
+    .mision-content .izquierda,  /* Para Misión, el título ahora está en .izquierda */
+    .filosofia-content .izquierda {
+        width: 100%;
+        border-radius: 15px 15px 0 0;
+        background: #13322e; /* Color consistente para todos los títulos */
+        color: white;
+    }
+    
+    .vision-content .derecha,
+    .mision-content .derecha,     /* Para Misión, la descripción ahora está en .derecha */
+    .filosofia-content .derecha {
+        width: 100%;
+        border-radius: 0 0 15px 15px;
+        background: #dcc79b; /* Color consistente para todas las descripciones */
+        color: #333;
+    }
+    
+    /* Estilos comunes para las tarjetas en responsive */
+    .col.izquierda, .col.derecha {
+        padding: 30px 20px;
+        text-align: center;
+        align-items: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        margin: 0;
+    }
+    
+    /* Centramos el texto de las descripciones en móvil */
+    .vision .derecha, .filosofia .derecha, .mision .derecha {
+        text-align: center;
+        align-items: center;
+    }
+    
+    .col p {
+        max-width: 100%;
+    }
+}
+
+/* Ajustes adicionales para pantallas muy pequeñas */
+@media (max-width: 480px) {
+    .vision, .mision, .filosofia {
+        min-height: auto;
+    }
+    
+    .col.izquierda, .col.derecha {
+        padding: 25px 15px;
+    }
+    
+    .col i {
+        font-size: 2rem;
+    }
+    
+    .col h2 {
+        font-size: 1.5rem;
+    }
+    
+    .col p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+}

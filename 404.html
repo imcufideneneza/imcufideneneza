@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./mantenimiento.css">
+    <title>IMCUFIDENE · En Mantenimiento</title>
+</head>
+<style>
+
+    /* ========== ESTILOS PARA PÁGINA EN MANTENIMIENTO ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #f9f9f9 0%, #fff 100%);
+}
+
+/* Barra decorativa */
+.header-bar {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 20px;
+}
+
+.bar {
+    height: 10px;
+    width: 80px;
+    margin: 0 6px;
+    border-radius: 20px;
+}
+
+.bar-vino { background-color: #601633; }
+.bar-dorado { background-color: #a57f2c; }
+.bar-beige { background-color: #DDC9A3; }
+
+/* Contenedor principal */
+.mantenimiento-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.mantenimiento-content {
+    text-align: center;
+    max-width: 800px;
+    background: white;
+    padding: 60px 50px;
+    border-radius: 50px;
+    box-shadow: 0 25px 50px rgba(96, 22, 51, 0.2);
+    border: 3px solid #DDC9A3;
+}
+
+/* Iconos animados */
+.mantenimiento-icono {
+    position: relative;
+    font-size: 6rem;
+    color: #601633;
+    margin-bottom: 30px;
+    display: inline-block;
+}
+
+.mantenimiento-icono .gear {
+    position: absolute;
+    font-size: 3rem;
+    bottom: -10px;
+    right: -40px;
+    color: #a57f2c;
+    animation: girar 4s linear infinite;
+}
+
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.mantenimiento-titulo {
+    font-size: 3.5rem;
+    color: #601633;
+    margin-bottom: 30px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Barra de progreso */
+.progreso-container {
+    max-width: 500px;
+    margin: 0 auto 30px;
+}
+
+.progreso-bar {
+    height: 20px;
+    background: #DDC9A3;
+    border-radius: 30px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 2px solid #a57f2c;
+}
+
+.progreso-llenado {
+    height: 100%;
+    background: linear-gradient(90deg, #601633, #a57f2c);
+    border-radius: 30px;
+    position: relative;
+    animation: brillo 2s infinite;
+}
+
+@keyframes brillo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.progreso-texto {
+    color: #601633;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Mensaje */
+.mantenimiento-mensaje {
+    font-size: 1.3rem;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* Información adicional */
+.mantenimiento-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: #f5f0e6;
+    border-radius: 30px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: #a57f2c;
+}
+
+.info-item strong {
+    color: #601633;
+}
+
+/* Botones */
+.mantenimiento-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.btn-primario, .btn-secundario {
+    padding: 15px 35px;
+    border-radius: 60px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-primario {
+    background: #601633;
+    color: white;
+}
+
+.btn-primario:hover {
+    background: #7a1e40;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(96, 22, 51, 0.4);
+}
+
+.btn-secundario {
+    background: white;
+    color: #601633;
+    border: 2px solid #601633;
+}
+
+.btn-secundario:hover {
+    background: #601633;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Notificación por email */
+.notificacion-container {
+    padding-top: 30px;
+    border-top: 2px dashed #DDC9A3;
+}
+
+.notificacion-container p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.email-container {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.email-container input {
+    flex: 1;
+    min-width: 250px;
+    padding: 15px 20px;
+    border: 2px solid #DDC9A3;
+    border-radius: 60px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.email-container input:focus {
+    border-color: #a57f2c;
+}
+
+.btn-notificar {
+    background: #a57f2c;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 60px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-notificar:hover {
+    background: #b89233;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mantenimiento-content {
+        padding: 40px 25px;
+    }
+    
+    .mantenimiento-titulo {
+        font-size: 2.5rem;
+    }
+    
+    .mantenimiento-mensaje {
+        font-size: 1.1rem;
+    }
+    
+    .mantenimiento-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .mantenimiento-opciones {
+        flex-direction: column;
+    }
+    
+    .btn-primario, .btn-secundario {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .email-container {
+        flex-direction: column;
+    }
+    
+    .email-container input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .mantenimiento-titulo {
+        font-size: 2rem;
+    }
+    
+    .mantenimiento-icono {
+        font-size: 4rem;
+    }
+    
+    .mantenimiento-icono .gear {
+        font-size: 2rem;
+        right: -30px;
+    }
+    
+    .bar {
+        width: 50px;
+        height: 8px;
+    }
+}
+</style>
+<body>
+
+    <!-- Placeholder para el componente de navegación -->
+    <div id="nav-placeholder"></div>
+
+    <main class="mantenimiento-container">
+        <!-- Barra decorativa -->
+        <div class="header-bar">
+            <span class="bar bar-vino"></span>
+            <span class="bar bar-dorado"></span>
+            <span class="bar bar-beige"></span>
+        </div>
+
+        <!-- Contenido -->
+        <div class="mantenimiento-content">
+            <div class="mantenimiento-icono">
+                <i class="fas fa-tools"></i>
+                <i class="fas fa-cog gear"></i>
+            </div>
+            
+            <h1 class="mantenimiento-titulo">En Mantenimiento</h1>
+            
+            <div class="progreso-container">
+                <div class="progreso-bar">
+                    <div class="progreso-llenado" style="width: 75%;"></div>
+                </div>
+                <p class="progreso-texto"></p>
+            </div>
+            
+            <p class="mantenimiento-mensaje">
+                Estamos trabajando para mejorar tu experiencia.<br>
+                    Esta página estará disponible pronto.
+            </p>
+
+
+            <div class="mantenimiento-opciones">
+                <a href="/index.html" class="btn-primario">
+                    <i class="fas fa-home"></i>
+                    Ir al inicio
+                </a>
+                <a href="/contacto.html" class="btn-secundario">
+                    <i class="fas fa-envelope"></i>
+                    Contactar soporte
+                </a>
+            </div>
+
+     
+        </div>
+    </main>
+
+    <!-- Placeholder para el footer -->
+    <div id="footer-placeholder"></div>
+
+
+    
+    <script>
+        document.querySelector('.btn-notificar').addEventListener('click', function() {
+            const email = document.querySelector('.email-container input').value;
+            if(email && email.includes('@')) {
+                alert('¡Gracias! Te notificaremos cuando el sitio esté listo.');
+                document.querySelector('.email-container input').value = '';
+            } else {
+                alert('Por favor ingresa un correo válido.');
+            }
+        });
+    </script>
+
+</body>
+</html>

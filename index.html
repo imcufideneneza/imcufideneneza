@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <!-- Font Awesome 6 (versión estable) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>IMCUFIDENE</title>
+    <style>
+        /* Ajustes adicionales para el contenido de ejemplo */
+        .leyenda, .mascota {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leyenda h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #611232; /* vino */
+            font-weight: 700;
+        }
+
+        .leyenda p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .mascota i {
+            font-size: 120px;
+            color: #a57f2c; /* dorado */
+            margin-bottom: 20px;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+        }
+
+        .mascota p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #611232;
+            background: rgba(255,255,255,0.6);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 2px solid #a57f2c;
+        }
+
+        /* Asegurar que el contenido no se superponga con las franjas */
+        .leyenda {
+            padding-bottom: 60px; /* espacio para la franja inferior */
+        }
+        .mascota {
+            padding-right: 60px; /* espacio para la franja derecha */
+        }
+
+        /* Ajuste responsive */
+        @media (max-width: 768px) {
+            .leyenda h2 {
+                font-size: 1.5rem;
+            }
+            .leyenda p {
+                font-size: 1rem;
+            }
+            .mascota i {
+                font-size: 80px;
+            }
+            .mascota p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Placeholder para el NAV (componente) -->
+    <div id="nav-placeholder"></div>
+
+    <section class="contenedor_centro">
+        <section class="leyenda">
+            <h2>Bienvenidos a IMCUFIDENE</h2>
+            <p>El Instituto Municipal de Cultura Física y Deporte de Nezahualcóyotl trabaja para fomentar el deporte, la recreación y un estilo de vida saludable en toda la comunidad. Contamos con instalaciones de primer nivel, programas inclusivos y eventos para todas las edades.</p>
+            <div class="franja_leyenda"></div>
+        </section>
+        <section class="mascota">
+            <i class="fas fa-dog"></i>
+            <p>Nuestra mascota: "Neza"</p>
+            <div class="franja_mascota"></div>
+        </section>
+    </section>
+
+    <!-- Placeholder para el FOOTER (componente) -->
+    <div id="footer-placeholder"></div>
+
+    <script src="/componentes/componente-navegador-visitantes.js"></script>
+    <script src="/componentes/componente-footer-visitante.js"></script>
+</body>
+</html>

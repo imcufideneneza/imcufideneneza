@@ -1,0 +1,205 @@
+/* ========== RESET Y GLOBALES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    background-color: #f9f9f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contenido principal */
+.contenido-transparencia {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+}
+
+/* ========== TÍTULO DECORATIVO CON CÍRCULOS ========== */
+.titulo-decorativo {
+    text-align: center;
+    margin: 30px 0 40px 0;
+}
+
+.circulos {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.circulo {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.circulo-vino {
+    background-color: #611232;
+    box-shadow: 0 2px 5px rgba(97, 18, 50, 0.3);
+}
+
+.circulo-dorado {
+    background-color: #a57f2c;
+    box-shadow: 0 2px 5px rgba(165, 127, 44, 0.3);
+}
+
+.circulo-beige {
+    background-color: #DDC9A3;
+    box-shadow: 0 2px 5px rgba(221, 201, 163, 0.3);
+}
+
+.titulo-pagina {
+    font-size: 2.8rem;
+    color: #611232;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin: 0;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.titulo-pagina::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(90deg, #611232, #a57f2c, #DDC9A3);
+    border-radius: 3px;
+}
+
+/* ========== TARJETAS CON NUEVO DISEÑO ========== */
+.tarjetas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Fijo 2 columnas en desktop */
+    gap: 35px;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 20px 0;
+}
+
+@media (min-width: 900px) {
+    .tarjetas-grid {
+        grid-template-columns: repeat(2, 1fr); /* Mantiene 2 columnas */
+    }
+}
+
+.tarjeta-enlace {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.tarjeta {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 100%;
+    background-color: #fff;
+    border: 1px solid rgba(165, 127, 44, 0.2);
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 40px rgba(97, 18, 50, 0.2);
+    border-color: #a57f2c;
+}
+
+.tarjeta-imagen {
+    width: 100%;
+    height: 280px; /* Altura fija para uniformidad */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.tarjeta:hover .tarjeta-imagen {
+    transform: scale(1.08);
+}
+
+.tarjeta-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.2));
+    color: white;
+    padding: 25px 20px;
+    text-align: left;
+    backdrop-filter: blur(2px);
+}
+
+.tarjeta-titulo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    border-left: 4px solid #a57f2c;
+    padding-left: 12px;
+}
+
+.tarjeta-descripcion {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .tarjetas-grid {
+        grid-template-columns: 1fr; /* 1 columna en móvil */
+        gap: 25px;
+    }
+
+    .titulo-pagina {
+        font-size: 2.2rem;
+    }
+
+    .circulo {
+        width: 14px;
+        height: 14px;
+    }
+
+    .tarjeta-imagen {
+        height: 240px;
+    }
+
+    .tarjeta-titulo {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .titulo-pagina {
+        font-size: 1.8rem;
+    }
+
+    .tarjeta-imagen {
+        height: 200px;
+    }
+
+    .tarjeta-overlay {
+        padding: 15px;
+    }
+
+    .tarjeta-titulo {
+        font-size: 1.1rem;
+        padding-left: 8px;
+    }
+}

@@ -1,0 +1,263 @@
+/* ========== RESET Y ESTILOS GLOBALES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f9f9f9;
+}
+
+/* ========== BARRA DE TÍTULO ========== */
+.page-header {
+    margin: 40px 0 50px 0;
+    text-align: center;
+}
+
+.header-bar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.bar {
+    height: 10px;
+    width: 80px;
+    margin: 0 6px;
+    border-radius: 20px;
+}
+
+.bar-vino {
+    background-color: #601633;
+}
+
+.bar-dorado {
+    background-color: #a57f2c;
+}
+
+.bar-beige {
+    background-color: #DDC9A3;
+}
+
+.page-title {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 3.5rem;
+    color: #601633;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+}
+
+/* ========== CONTENEDOR DEL AVISO ========== */
+.aviso-container {
+    max-width: 1000px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+}
+
+.aviso-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+}
+
+.aviso-header {
+    background: #601633;
+    color: white;
+    padding: 30px 40px;
+    border-bottom: 4px solid #a57f2c;
+}
+
+.aviso-header h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.aviso-header h2 i {
+    color: #a57f2c;
+}
+
+.aviso-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.aviso-body {
+    padding: 40px;
+}
+
+.aviso-section {
+    margin-bottom: 35px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 25px;
+}
+
+.aviso-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.aviso-section h3 {
+    color: #601633;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 5px solid #a57f2c;
+    padding-left: 15px;
+}
+
+.aviso-section h3 i {
+    color: #a57f2c;
+}
+
+.aviso-section p {
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.aviso-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.aviso-section ul li {
+    margin-bottom: 12px;
+    padding-left: 25px;
+    position: relative;
+    line-height: 1.6;
+}
+
+.aviso-section ul li:before {
+    content: "•";
+    color: #a57f2c;
+    font-weight: bold;
+    font-size: 1.2rem;
+    position: absolute;
+    left: 5px;
+}
+
+.highlight-box {
+    background: #f8f5ee;
+    border-left: 5px solid #a57f2c;
+    padding: 20px 25px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-weight: 500;
+}
+
+.highlight-box i {
+    color: #601633;
+    margin-right: 10px;
+}
+
+.importante {
+    background: #fff3e0;
+    border: 1px solid #a57f2c;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.importante p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #601633;
+    font-weight: 600;
+}
+
+.importante i {
+    color: #a57f2c;
+    font-size: 1.5rem;
+}
+
+.fecha-actualizacion {
+    margin-top: 30px;
+    text-align: right;
+    font-style: italic;
+    color: #666;
+    border-top: 1px dashed #ccc;
+    padding-top: 20px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2.8rem;
+    }
+    
+    .bar {
+        width: 60px;
+        height: 8px;
+    }
+    
+    .aviso-header {
+        padding: 20px;
+    }
+    
+    .aviso-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .aviso-body {
+        padding: 25px;
+    }
+    
+    .aviso-section h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-header {
+        margin: 30px 0 40px 0;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .bar {
+        width: 40px;
+        height: 6px;
+        margin: 0 3px;
+    }
+    
+    .aviso-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .aviso-section h3 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 399px) {
+    .page-title {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+    
+    .bar {
+        width: 35px;
+        height: 5px;
+    }
+}

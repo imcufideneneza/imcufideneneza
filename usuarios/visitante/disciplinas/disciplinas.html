@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./disciplinas.css">
+    <title>IMCUFIDENE · Disciplinas Deportivas</title>
+</head>
+<body>
+
+    <!-- Placeholder para el componente de navegación -->
+    <div id="nav-placeholder"></div>
+
+    <!-- Barra decorativa con título -->
+    <div class="page-header">
+        <div class="header-bar">
+            <span class="bar bar-vino"></span>
+            <span class="bar bar-dorado"></span>
+            <span class="bar bar-beige"></span>
+        </div>
+        <h1 class="page-title">Disciplinas Deportivas</h1>
+        <p class="page-subtitle">Encuentra la actividad que más se adapte a ti</p>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL: TARJETAS DE DISCIPLINAS -->
+    <main class="disciplinas-container">
+        
+        <!-- Filtros rápidos -->
+        <div class="filtros-container">
+            <button class="filtro-btn active" data-filter="todos">Todos</button>
+            <button class="filtro-btn" data-filter="pelota">Con pelota</button>
+            <button class="filtro-btn" data-filter="acuaticos">Acuáticos</button>
+            <button class="filtro-btn" data-filter="combate">Combate</button>
+            <button class="filtro-btn" data-filter="gimnasio">Gimnasio</button>
+            <button class="filtro-btn" data-filter="baile">Baile</button>
+        </div>
+
+        <!-- Grid de tarjetas - 2 por fila -->
+        <div class="disciplinas-grid">
+            
+            <!-- Fútbol -->
+            <a href="futbol.html" class="disciplina-card" data-categoria="pelota">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Fútbol</h3>
+                    <p>El deporte rey. Categorías infantil, juvenil y adulto. Ligas y torneos los fines de semana.</p>
+                    <div class="card-tags">
+                        <span class="tag">Infantil</span>
+                        <span class="tag">Juvenil</span>
+                        <span class="tag">Adulto</span>
+                        <span class="tag">Ligas</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Natación -->
+            <a href="natacion.html" class="disciplina-card" data-categoria="acuaticos">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-swimmer"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Natación</h3>
+                    <p>Aprende a nadar o perfecciona tu técnica. Clases para todas las edades y niveles.</p>
+                    <div class="card-tags">
+                        <span class="tag">Infantil</span>
+                        <span class="tag">Adulto</span>
+                        <span class="tag">Competitivo</span>
+                        <span class="tag">Principiantes</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Box -->
+            <a href="box.html" class="disciplina-card" data-categoria="combate">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-fist-raised"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Box</h3>
+                    <p>Desarrolla disciplina, condición física y técnica en el ring. Entrenadores profesionales.</p>
+                    <div class="card-tags">
+                        <span class="tag">Principiantes</span>
+                        <span class="tag">Avanzado</span>
+                        <span class="tag">Amateur</span>
+                        <span class="tag">Competitivo</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Gimnasio -->
+            <a href="gimnasio.html" class="disciplina-card" data-categoria="gimnasio">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Gimnasio</h3>
+                    <p>Área de pesas, cardio y entrenamiento funcional. Con asesoría y rutinas personalizadas.</p>
+                    <div class="card-tags">
+                        <span class="tag">Pesas</span>
+                        <span class="tag">Cardio</span>
+                        <span class="tag">Funcional</span>
+                        <span class="tag">Asesoría</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Basquetbol -->
+            <a href="basquet.html" class="disciplina-card" data-categoria="pelota">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-basketball-ball"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Basquetbol</h3>
+                    <p>Diversión y trabajo en equipo en la duela. Categorías formativas y libre.</p>
+                    <div class="card-tags">
+                        <span class="tag">Infantil</span>
+                        <span class="tag">Juvenil</span>
+                        <span class="tag">Libre</span>
+                        <span class="tag">Torneos</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Zumba -->
+            <a href="zumba.html" class="disciplina-card" data-categoria="baile">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Zumba</h3>
+                    <p>Ritmo latino, baile y ejercicio. Quema calorías divirtiéndote al máximo.</p>
+                    <div class="card-tags">
+                        <span class="tag">Principiantes</span>
+                        <span class="tag">Cardio</span>
+                        <span class="tag">Ritmos</span>
+                        <span class="tag">Damas</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Voleibol -->
+            <a href="voleibol.html" class="disciplina-card" data-categoria="pelota">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-volleyball-ball"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Voleibol</h3>
+                    <p>Deporte de equipo, saltos y precisión. Ramas varonil y femenil.</p>
+                    <div class="card-tags">
+                        <span class="tag">Varonil</span>
+                        <span class="tag">Femenil</span>
+                        <span class="tag">Mixto</span>
+                        <span class="tag">Playero</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Taekwondo -->
+            <a href="taekwondo.html" class="disciplina-card" data-categoria="combate">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-user-ninja"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Taekwondo</h3>
+                    <p>Arte marcial coreano, disciplina y patadas de alto nivel. Clases por cintas.</p>
+                    <div class="card-tags">
+                        <span class="tag">Infantil</span>
+                        <span class="tag">Competitivo</span>
+                        <span class="tag">Defensa</span>
+                        <span class="tag">Cintas</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Atletismo -->
+            <a href="atletismo.html" class="disciplina-card" data-categoria="gimnasio">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-running"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Atletismo</h3>
+                    <p>Carreras, saltos y lanzamientos. Iniciación y alto rendimiento.</p>
+                    <div class="card-tags">
+                        <span class="tag">Velocidad</span>
+                        <span class="tag">Fondo</span>
+                        <span class="tag">Saltos</span>
+                        <span class="tag">Lanzamientos</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Yoga -->
+            <a href="yoga.html" class="disciplina-card" data-categoria="gimnasio">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-om"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Yoga</h3>
+                    <p>Equilibrio, flexibilidad y bienestar para cuerpo y mente. Todos los niveles.</p>
+                    <div class="card-tags">
+                        <span class="tag">Relajación</span>
+                        <span class="tag">Flexibilidad</span>
+                        <span class="tag">Meditación</span>
+                        <span class="tag">Principiantes</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Béisbol -->
+            <a href="beisbol.html" class="disciplina-card" data-categoria="pelota">
+                <div class="card-icono" style="background: #601633;"> <!-- VINO -->
+                    <i class="fas fa-baseball-ball"></i>
+                </div>
+                <div class="card-contenido">
+                    <h3>Béisbol</h3>
+                    <p>El rey de los deportes de conjunto. Ligas infantiles y adultas.</p>
+                    <div class="card-tags">
+                        <span class="tag">Infantil</span>
+                        <span class="tag">Juvenil</span>
+                        <span class="tag">Adulto</span>
+                        <span class="tag">Ligas</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Placeholder para el footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/componentes/componente-navegador-visitantes.js"></script>
+    <script src="/componentes/componente-footer-visitante.js"></script>
+    
+    <!-- Script para filtros -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filtros = document.querySelectorAll('.filtro-btn');
+            const cards = document.querySelectorAll('.disciplina-card');
+            
+            filtros.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filtros.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filtro = this.dataset.filter;
+                    
+                    cards.forEach(card => {
+                        if (filtro === 'todos' || card.dataset.categoria === filtro) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

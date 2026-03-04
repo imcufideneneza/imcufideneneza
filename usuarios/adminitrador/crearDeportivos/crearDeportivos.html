@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./crearDeportivos.css">
+    <title>IMCUFIDENE · Nuevo Deportivo</title>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-analytics-compat.js"></script>
+</head>
+<body>
+
+    <!-- Placeholder para el nav de administrador -->
+    <div id="nav-admin-placeholder"></div>
+
+    <!-- Barra decorativa -->
+    <div class="page-header">
+        <div class="header-bar">
+            <span class="bar bar-vino"></span>
+            <span class="bar bar-dorado"></span>
+            <span class="bar bar-beige"></span>
+        </div>
+        <h1 class="page-title">Registrar Nuevo Deportivo</h1>
+        <p class="page-subtitle">Completa la información para crear un deportivo en el sistema</p>
+    </div>
+
+    <!-- Contenedor del formulario (MÁS AMPLIO) -->
+    <main class="form-container">
+        <div class="form-card">
+            <!-- Icono -->
+            <div class="form-icono">
+                <i class="fas fa-map-marked-alt"></i>
+            </div>
+
+            <!-- Mensajes de alerta -->
+            <div id="mensajeAlerta" class="alerta" style="display: none;"></div>
+
+            <!-- Formulario en dos columnas -->
+            <form id="deportivoForm" onsubmit="event.preventDefault(); guardarDeportivo();">
+                <div class="form-grid">
+                    <!-- COLUMNA IZQUIERDA -->
+                    <div class="form-left">
+                        <!-- Nombre del deportivo -->
+                        <div class="form-group">
+                            <label for="nombre">
+                                <i class="fas fa-map-pin"></i>
+                                Nombre del Deportivo
+                            </label>
+                            <input type="text" id="nombre" name="nombre" 
+                                   placeholder="Ej: Deportivo Metropolitano" 
+                                   required>
+                            <small class="form-help">Nombre oficial del deportivo</small>
+                        </div>
+
+                        <!-- Teléfono -->
+                        <div class="form-group">
+                            <label for="telefono">
+                                <i class="fas fa-phone"></i>
+                                Teléfono
+                            </label>
+                            <input type="tel" id="telefono" name="telefono" 
+                                   placeholder="55 5793 0441"
+                                   required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                Email de contacto
+                            </label>
+                            <input type="email" id="email" name="email" 
+                                   placeholder="deportivo@imcufidene.gob.mx"
+                                   required>
+                        </div>
+
+                        <!-- URL de Google Maps -->
+                        <div class="form-group">
+                            <label for="mapsUrl">
+                                <i class="fas fa-map"></i>
+                                URL de Google Maps
+                            </label>
+                            <input type="url" id="mapsUrl" name="mapsUrl" 
+                                   placeholder="https://maps.google.com/?q=...">
+                            <small class="form-help">Opcional - se generará automáticamente</small>
+                        </div>
+
+                        <!-- Imagen principal -->
+                        <div class="form-group">
+                            <label for="imagen">
+                                <i class="fas fa-image"></i>
+                                Imagen principal
+                            </label>
+                            <div class="image-upload-container" id="imageUploadContainer">
+                                <input type="file" id="imagen" accept="image/*" style="display: none;">
+                                <div class="image-preview" id="imagePreview" onclick="document.getElementById('imagen').click()">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Haz clic para subir una imagen</p>
+                                    <small>Recomendado: 1200x800px (máx 5MB)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA -->
+                    <div class="form-right">
+                        <!-- Descripción -->
+                        <div class="form-group">
+                            <label for="descripcion">
+                                <i class="fas fa-info-circle"></i>
+                                Descripción
+                            </label>
+                            <textarea id="descripcion" name="descripcion" 
+                                      rows="5" 
+                                      placeholder="Describe las instalaciones, características generales..."
+                                      required></textarea>
+                            <small class="form-help">Una descripción atractiva para los visitantes</small>
+                        </div>
+
+                        <!-- Ubicación -->
+                        <div class="form-group">
+                            <label for="ubicacion">
+                                <i class="fas fa-location-dot"></i>
+                                Dirección completa
+                            </label>
+                            <textarea id="ubicacion" name="ubicacion" 
+                                      rows="4" 
+                                      placeholder="Calle, número, colonia, código postal, ciudad..."
+                                      required></textarea>
+                            <small class="form-help">Dirección exacta para Google Maps</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN HORARIOS (ocupa ambas columnas) -->
+                <div class="form-group full-width">
+                    <label>
+                        <i class="fas fa-clock"></i>
+                        Horarios de atención
+                    </label>
+                    <div class="horarios-grid-compact">
+                        <div class="horario-item-compact">
+                            <span class="dia"><i class="fas fa-calendar-alt"></i> Lunes a Viernes:</span>
+                            <input type="text" id="horarioLunesViernes" 
+                                   placeholder="6:00 - 21:00"
+                                   value="6:00 - 21:00">
+                        </div>
+                        <div class="horario-item-compact">
+                            <span class="dia"><i class="fas fa-calendar-alt"></i> Sábados:</span>
+                            <input type="text" id="horarioSabados" 
+                                   placeholder="8:00 - 20:00"
+                                   value="8:00 - 20:00">
+                        </div>
+                        <div class="horario-item-compact">
+                            <span class="dia"><i class="fas fa-calendar-alt"></i> Domingos:</span>
+                            <input type="text" id="horarioDomingos" 
+                                   placeholder="8:00 - 14:00"
+                                   value="8:00 - 14:00">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN DISCIPLINAS (ocupa ambas columnas) -->
+                <div class="form-group full-width">
+                    <label>
+                        <i class="fas fa-dumbbell"></i>
+                        Disciplinas impartidas
+                    </label>
+                    <div class="disciplinas-checkbox-grid" id="disciplinasContainer">
+                        <!-- Las disciplinas se cargarán dinámicamente -->
+                    </div>
+                    <small class="form-help">Selecciona todas las disciplinas disponibles en el deportivo</small>
+                </div>
+
+                <!-- ESTADO (activo/inactivo) -->
+                <div class="form-group full-width switch-group">
+                    <label class="switch-label">
+                        <input type="checkbox" id="activo" checked>
+                        <span class="switch-slider"></span>
+                        <span class="switch-text">Deportivo activo (visible para visitantes)</span>
+                    </label>
+                </div>
+
+                <!-- Botones -->
+                <div class="form-buttons">
+                    <button type="submit" class="btn-guardar" id="btnGuardar">
+                        <i class="fas fa-save"></i>
+                        Guardar Deportivo
+                    </button>
+                    <button type="button" class="btn-cancelar" onclick="window.location.href='/admin/deportivos/lista.html'">
+                        <i class="fas fa-times"></i>
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+
+            <!-- Vista previa (más grande) -->
+            <div class="vista-previa">
+                <h3><i class="fas fa-eye"></i> Vista previa en tiempo real</h3>
+                <div class="vista-previa-contenedor" id="vistaPrevia">
+                    <!-- Se actualizará dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Placeholder para el footer de administrador -->
+    <div id="footer-admin-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="/componentes/componente-footer-administrador.js"></script>
+    <script src="/componentes/componente-navegador-administrador.js"></script>
+    <script src="./createDeportivo.js"></script>
+</body>
+</html>
